@@ -10,6 +10,8 @@ import com.example.demo.model.entity.Author;
 import com.example.demo.model.entity.Book;
 import com.example.demo.repository.AuthorRepository;
 
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

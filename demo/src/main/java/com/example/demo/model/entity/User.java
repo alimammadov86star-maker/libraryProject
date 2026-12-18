@@ -21,8 +21,10 @@ public class User {
     @Column(nullable = false, unique = false)
     private String email;
     @Column(nullable = false)
-    private Long password;
+    private String password;
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private Role role;
+    @Column(nullable = false)
+    private boolean emailVerified = false;
 }

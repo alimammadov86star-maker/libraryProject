@@ -18,5 +18,4 @@ public class AuthorRequest {
     private String country;
     @NotBlank
     private String style;
-
 }

@@ -37,19 +37,19 @@ public class BookViewController {
         model.addAttribute("authors", authorService.getAll());
         model.addAttribute("editMode", false);
 
-        return "books/create";
+        return "book-form";
     }
 
     @PostMapping("/books/add")
     public String addBook(
             @Valid @ModelAttribute("bookRequest") BookRequest bookRequest,
-            Model model,
-            BindingResult result) {
+            BindingResult result,
+            Model model) {
 
         if (result.hasErrors()) {
             model.addAttribute("authors", authorService.getAll());
             model.addAttribute("editMode", false);
-            return "books/create";
+            return "book-form";
         }
 
         bookService.create(bookRequest);
@@ -60,33 +60,36 @@ public class BookViewController {
     @GetMapping("/books/{id}/edit")
     public String editBookPage(@PathVariable Long id, Model model) {
 
-        Book book = bookService.getById(id);
+        Book book = bookService.getEntityById(id);
 
         BookRequest request = new BookRequest();
         request.setTitle(book.getTitle());
         request.setGenre(book.getGenre());
         request.setPrice(book.getPrice());
+        if (book.getAuthor() != null) {
+            request.setAuthorId(book.getAuthor().getId());
+        }
 
         model.addAttribute("bookRequest", request);
         model.addAttribute("authors", authorService.getAll());
         model.addAttribute("bookId", id);
         model.addAttribute("editMode", true);
 
-        return "books/create";
+        return "book-form";
     }
 
     @PostMapping("/books/{id}/edit")
     public String editBook(
             @PathVariable Long id,
-            @Valid @ModelAttribute BookRequest bookRequest,
-            Model model,
-            BindingResult bindingResult) {
+            @Valid @ModelAttribute("bookRequest") BookRequest bookRequest,
+            BindingResult bindingResult,
+            Model model) {
 
         if (bindingResult.hasErrors()) {
             model.addAttribute("authors", authorService.getAll());
             model.addAttribute("bookId", id);
             model.addAttribute("editMode", true);
-            return "books/create";
+            return "book-form";
         }
 
         bookService.update(id, bookRequest);

@@ -1,6 +1,5 @@
 package com.example.demo.service;
 
-import com.example.demo.exceptions.NotFoundException;
 import com.example.demo.model.entity.User;
 import com.example.demo.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -17,13 +16,13 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = userRepository.findbyUsername(username)
-                .orElseThrow(() -> new NotFoundException("User not found"));
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
         return org.springframework.security.core.userdetails.User
                 .builder()
                 .username(user.getUsername())
-                .password(String.valueOf(user.getPassword()))
+                .password(user.getPassword())
                 .roles(user.getRole().name())
                 .build();
 

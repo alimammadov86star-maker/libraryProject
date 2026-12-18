@@ -1,5 +1,6 @@
 package com.example.demo.model.dto.book;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -15,6 +16,7 @@ public class BookRequest {
 
     @NotBlank(message = "Book title is Required")
     @Size(min = 2, max = 200)
+    @Schema(description = "Book title", example = "Harry Potter")
     private String title;
 
     @NotBlank(message = "Book genre is Required")

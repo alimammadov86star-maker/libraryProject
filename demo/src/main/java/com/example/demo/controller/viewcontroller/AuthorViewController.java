@@ -26,7 +26,7 @@ public class AuthorViewController {
     }
 
 
-    @GetMapping("authors/add")
+    @GetMapping("/authors/add")
     public String addAuthorPage(Model model) {
         model.addAttribute("authorRequest", new AuthorRequest());
         model.addAttribute("editMode", false);
@@ -48,7 +48,7 @@ public class AuthorViewController {
 
 
     @GetMapping("/authors/{id}/edit")
-    public String editBookPage(@PathVariable Long id, Model model) {
+    public String editAuthorPage(@PathVariable Long id, Model model) {
         Author author = authorService.getById(id);
 
         AuthorRequest request = new AuthorRequest();
@@ -78,10 +78,21 @@ public class AuthorViewController {
             return "author-form";
         }
 
+        Author author = new Author();
+        author.setFullname(authorRequest.getFullname());
+        author.setCountry(authorRequest.getCountry());
+        author.setStyle(authorRequest.getStyle());
+
+        authorService.update(id, author);
 
         return "redirect:/library/authors";
     }
 
+    @PostMapping("/authors/{id}/delete")
+    public String deleteAuthor(@PathVariable Long id) {
+        authorService.delete(id);
 
+        return "redirect:/library/authors";
+    }
 
 }

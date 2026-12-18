@@ -10,7 +10,7 @@ import lombok.Setter;
 @Setter
 public class RegisterRequest {
     @NotBlank
-    private String Username;
+    private String username;
     @NotBlank
     @Email
     private String email;

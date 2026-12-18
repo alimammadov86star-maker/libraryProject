@@ -35,10 +35,13 @@ public class BookService {
     }
 
     public BookResponse getById(Long id) {
-        Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Book is not found: " + id));
+        Book book = getEntityById(id);
+        return convertToResponse(book);
+    }
 
-        return (BookResponse) book;
+    public Book getEntityById(Long id) {
+        return bookRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Book is not found: " + id));
     }
 
     public BookResponse create(BookRequest bookRequest) {
@@ -139,12 +142,16 @@ public class BookService {
 
     // DTO -> Entity
     private BookResponse convertToResponse(Book book){
+        String authorName = book.getAuthor() != null
+                ? book.getAuthor().getFullname()
+                : null;
+
         return new BookResponse(
                 book.getId(),
                 book.getTitle(),
                 book.getGenre(),
                 book.getPrice(),
-                book.getAuthor().getFullname()
+                authorName
         );
     }
 }
